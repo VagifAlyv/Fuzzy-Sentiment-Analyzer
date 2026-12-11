@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fuzzy-sentiment-analyzer"
+version = "2.0.0"
+description = "Sentiment analysis driven by a fuzzy logic system, with sarcasm, negation, emoji and neutral-phrase handling."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = ["vaderSentiment>=3.3.2"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+fuzzy-sentiment = "fuzzy_sentiment.__main__:main"
+
+[tool.setuptools]
+packages = ["fuzzy_sentiment"]
+py-modules = ["SentimentAnalyzer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning:vaderSentiment"]
